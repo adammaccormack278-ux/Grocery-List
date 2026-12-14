@@ -3,17 +3,35 @@
 
     let newItem = $state('');
     let items = $state([]);
+    let itemsLoaded = $state(false);
     let remainingCount = $derived(items.filter((item) => !item.done).length);
     let completedCount = $derived(items.length - remainingCount);
     let progress = $derived(items.length ? Math.round((completedCount / items.length) * 100) : 0);
 
     onMount(() => {
-        const saved = localStorage.getItem('groceryItems');
-        if (saved) items = JSON.parse(saved);
+        try {
+            const saved = localStorage.getItem('groceryItems');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed)) {
+                    items = parsed.filter(
+                        (item) => item && typeof item.id === 'string' && typeof item.name === 'string'
+                    ).map((item) => ({ ...item, done: Boolean(item.done) }));
+                }
+            }
+        } catch (error) {
+            console.warn('Could not load the saved grocery list.', error);
+        }
+        itemsLoaded = true;
     });
 
     $effect(() => {
-        localStorage.setItem('groceryItems', JSON.stringify(items));
+        if (!itemsLoaded) return;
+        try {
+            localStorage.setItem('groceryItems', JSON.stringify(items));
+        } catch (error) {
+            console.warn('Could not save the grocery list.', error);
+        }
     });
 
     function addItem(event) {
