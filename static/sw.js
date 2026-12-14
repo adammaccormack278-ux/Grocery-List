@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grocery-list-v1';
+const CACHE_NAME = 'grocery-list-v3';
 const APP_SHELL = ['/', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -1,6 +1,6 @@
 # Grocery List PWA
 
-A responsive grocery checklist built with SvelteKit and Svelte 5. Your list is saved in browser `localStorage`, and the service worker caches the app shell for offline use.
+A responsive, market-inspired grocery checklist built with SvelteKit and Svelte 5. Organize items by aisle, search the basket, and filter by shopping status. Your list is saved in browser `localStorage`, and the service worker caches the app shell for offline use.
 
 ## Run locally
 
